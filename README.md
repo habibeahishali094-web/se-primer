@@ -6,7 +6,7 @@ YZM301, 6. hafta ödevi, 1. aşama.
 
 | | |
 |---|---|
-| Uygulama (AI Studio) | _link eklenecek_ |
+| Uygulama (AI Studio) | [SE Primer](https://ai.studio/apps/4141f261-0bf9-4949-bc2a-5366b92145de) (Google hesabıyla açılır) |
 | Demo videosu | [demo.cy.ts.mp4](cypress/videos/demo.cy.ts.mp4) (62 sn, Cypress koşusundan) |
 | Spec | [spec.md](spec.md) |
 | Tasarım | [DESIGN.md](DESIGN.md), [Stitch ekranları](tasarim/stitch) |
