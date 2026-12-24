@@ -17,6 +17,10 @@ if (eksik.length) {
 }
 
 const n = satirlar.length;
+const baska = satirlar.filter((s) => s.model);
+const modelSatiri = baska.length
+  ? `Model: ${model} (${n - baska.length} cevap) ve ${baska[0].model} (${baska.length} cevap: ${baska.map((s) => s.id).join(", ")}). Ana modelin günlük kotası dolduğu için kalanlar hafif modele soruldu, bu yüzden oran tek bir modele ait değil.`
+  : `Model: ${model}.`;
 const oran = (k: number, t = n) => `${k}/${t} (%${Math.round((100 * k) / t)})`;
 /** Wilson %95 güven aralığı: 20 örnekle oranın ne kadar oynayabileceğini gösterir. */
 function aralik(k: number) {
@@ -31,7 +35,7 @@ const h = (s: string) => s.replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
 
 const md = `# Tutor eval sonucu
 
-Model: ${model}. Koşu: ${tarih.slice(0, 10)}. Örnek sayısı: ${n}. Etiketler elle verildi.${not ? ` ${not}` : ""}
+${modelSatiri} Koşu: ${tarih.slice(0, 10)}. Örnek sayısı: ${n}. Etiketler elle verildi.${not ? ` ${not}` : ""}
 
 **Hatalı cevap oranı: ${oran(hatali.length)}.** %95 güven aralığı ${aralik(hatali.length)}. Örnek az olduğu için aralık geniştir.
 

@@ -12,6 +12,7 @@
     "test:e2e": "start-server-and-test sunucu:test http://localhost:3000 \"cypress run --spec cypress/e2e/yollar.cy.ts\"",
     "demo": "start-server-and-test sunucu:test http://localhost:3000 \"cypress run --spec cypress/e2e/demo.cy.ts\"",
     "eval": "tsx eval/kos.ts",
+    "eval:yedek": "tsx eval/kos.ts --yedek",
     "etiketle": "tsx eval/etiketle.ts",
     "rapor": "tsx eval/rapor.ts"
   },

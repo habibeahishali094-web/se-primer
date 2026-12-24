@@ -16,6 +16,8 @@ export type HataTuru = (typeof HATA_TURLERI)[keyof typeof HATA_TURLERI];
 
 export type Girdi = { id: number; karar: KararId; tur: string; mesaj: string };
 export type Satir = Girdi & {
+  /** Yalnızca koşunun ana modelinden farklıysa yazılır. */
+  model?: string;
   /** Modelin süzgeçten önceki cevabı. Etiketlenen budur. */
   hamCevap: string;
   /** Oyuncunun ekranında görünen cevap. */
