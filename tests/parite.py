@@ -1,12 +1,13 @@
 """Test kahini (oracle): model.onnx'i Python'da çalıştırır, tests/parite.json ile karşılaştırır.
 
     python tests/parite.py                      repodaki model
-    python tests/parite.py --url <resolve-url>  Hugging Face'teki sabit commit
+    python tests/parite.py --yayin              uygulamanın kullandığı, Hugging Face'teki sabit commit
 
 Uygulama aynı girdileri tarayıcıda hesaplar: cypress/e2e/model.cy.ts
 """
 import argparse
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -16,10 +17,20 @@ import onnxruntime as ort
 
 KOK = Path(__file__).parent.parent
 a = argparse.ArgumentParser()
-a.add_argument("--url", help="model.onnx için commit'e sabit resolve adresi")
+a.add_argument("--yayin", action="store_true", help="repodaki dosya yerine yayındaki sabit commit'i sına")
 arg = a.parse_args()
 
-baytlar = urllib.request.urlopen(arg.url).read() if arg.url else (KOK / "model" / "model.onnx").read_bytes()
+
+def yayindaki():
+    """Adresi uygulamanın sürüm dosyasından okur: uygulama ne indiriyorsa o sınanır."""
+    s = (KOK / "src" / "model-surum.ts").read_text(encoding="utf-8")
+    repo, commit = (re.search(rf'{k}: "([^"]+)"', s).group(1) for k in ("repo", "commit"))
+    adres = f"https://huggingface.co/{repo}/resolve/{commit}/model.onnx"
+    print(adres)
+    return urllib.request.urlopen(adres).read()
+
+
+baytlar = yayindaki() if arg.yayin else (KOK / "model" / "model.onnx").read_bytes()
 beklenen = json.loads((KOK / "tests" / "parite.json").read_text(encoding="utf-8"))
 oturum = ort.InferenceSession(baytlar, providers=["CPUExecutionProvider"])
 

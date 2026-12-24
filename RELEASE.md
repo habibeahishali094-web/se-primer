@@ -11,8 +11,9 @@
 
 | | |
 |---|---|
-| Hugging Face reposu | _yayınlanınca eklenecek_ |
-| Sabitlenen commit | _yayınlanınca eklenecek_ |
+| Hugging Face reposu | https://huggingface.co/habibe19/se-primer-riskli-karar |
+| Sabitlenen commit | `81e0b47b96db614a8b4587c19e90284024e4429e` |
+| Model adresi | https://huggingface.co/habibe19/se-primer-riskli-karar/resolve/81e0b47b96db614a8b4587c19e90284024e4429e/model.onnx |
 | Dosya özeti (sha256) | `model/config.json` içindeki `model_sha256` |
 | Uygulamadaki yeri | `src/model-surum.ts` |
 
@@ -22,7 +23,7 @@ Uygulama modeli `main` dalından değil, tek bir commit'ten indirir. `main` sonr
 
 1. `src/model-surum.ts` içindeki `commit` değerini bir önceki sürümünkiyle değiştir. v2.0'dan önce model olmadığı için bu sürümde bunun yerine `acik: false` yazılır ve oyun v1 gibi çalışır.
 2. `main` dalına gönder. GitHub Actions siteyi yeniden yayınlar.
-3. `python tests/parite.py --url <resolve adresi>` ile yayındaki modelin beklenen model olduğunu doğrula.
+3. `python tests/parite.py --yayin` ile yayındaki modelin beklenen model olduğunu doğrula.
 
 Hugging Face'teki dosyayı silmeye ya da üstüne yazmaya gerek yoktur.
 

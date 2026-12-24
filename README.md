@@ -9,7 +9,7 @@ YZM301, 6. hafta ödevi.
 | | |
 |---|---|
 | **Canlı uygulama (v2, girişsiz)** | https://habibeahishali094-web.github.io/se-primer/ |
-| Hugging Face modeli | _yayınlanınca eklenecek_ |
+| Hugging Face modeli | [habibe19/se-primer-riskli-karar](https://huggingface.co/habibe19/se-primer-riskli-karar/tree/81e0b47b96db614a8b4587c19e90284024e4429e), commit `81e0b47` |
 | v2 demo videosu | _eklenecek_ |
 | Sürüm ve dağıtım kararı | [RELEASE.md](RELEASE.md) |
 | Model kartı | [model/README.md](model/README.md) |
@@ -77,7 +77,7 @@ Bu bir varsayımdır. İlk iki denemede model 0,68 ve 0,698 aldı, kapı ikisini
 
 ```
 npm run test:e2e         25 test: geçen haftanın 15 regresyon testi + 10 model testi
-python tests/parite.py   Python kahini: 5 referans girdi
+python tests/parite.py   Python kahini: 5 referans girdi (--yayin eklenirse Hugging Face'teki sabit commit sınanır)
 python tests/kapi.py     eval kapısı ve tekrarlanabilirlik
 npm run demo:v2          v2 demo videosu
 npm run demo             yavaş oynanış, video: cypress/videos/demo.cy.ts.mp4

@@ -23,6 +23,7 @@ jobs:
         with: { python-version: "3.13" }
       - run: pip install -q -r requirements.txt
       - run: python tests/parite.py
+      - run: python tests/parite.py --yayin
       - run: python tests/kapi.py
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
