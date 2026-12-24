@@ -1,0 +1,7 @@
+# Python 3.12 ya da üstü. Sürümler sabit: başka bilgisayarda da aynı metrikler çıksın.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+skl2onnx==1.21.0
+onnx==1.24.0
+onnxruntime==1.29.0

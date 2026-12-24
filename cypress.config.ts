@@ -8,6 +8,7 @@ export default defineConfig({
     viewportHeight: 844,
     video: true,
     videoCompression: 28,
+    trashAssetsBeforeRuns: false, // v1 demo videosu silinmesin
     setupNodeEvents(on, config) {
       on("before:browser:launch", (tarayici, ayar) => {
         // Video daha net çıksın.

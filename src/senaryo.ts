@@ -52,6 +52,8 @@ export type Karar = {
   sira: [SecenekId, SecenekId];
   secenekler: Record<SecenekId, { metin: string; not: string }>;
   ipucu: string;
+  /** v2: model araya girince sorulan soru. İki seçeneğe eşit uzak olmalı. */
+  mudahale: string;
 };
 
 export const KARARLAR: Karar[] = [
@@ -73,6 +75,7 @@ export const KARARLAR: Karar[] = [
     },
     ipucu:
       "İki yolda da bilmediğin bir şey var. Hangisinde bilmediğin şeyi daha çabuk kontrol edebilirsin?",
+    mudahale: "İki yolu da birer cümleyle savun. Hangisini savunurken zorlandın?",
   },
   {
     id: "test",
@@ -91,6 +94,7 @@ export const KARARLAR: Karar[] = [
       b: { metin: "Hemen yayına al", not: "Her dakika salonda bekleyen insan demek." },
     },
     ipucu: "“Eminim” ile “gördüm” arasındaki fark burada kaç dakika tutar? Yanılırsan kaç dakika tutar?",
+    mudahale: "İki yolun da bir kazancı, bir bedeli var. Dördünü de say. Hangisi aklına gelmedi?",
   },
   {
     id: "kvkk",
@@ -109,6 +113,7 @@ export const KARARLAR: Karar[] = [
       b: { metin: "Ekibe olduğu gibi at", not: "Ekip hemen bakmaya başlar." },
     },
     ipucu: "Hatayı bulmak için logdaki hangi alanlara bakılır? Kanaldakiler başka neyi görmüş olur?",
+    mudahale: "Bu kararı yarın iki kişiye anlatacaksın: hatayı arayan mühendise ve salondaki bir hastaya. Her birine ne dersin?",
   },
 ];
 

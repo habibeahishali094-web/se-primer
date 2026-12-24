@@ -1,8 +1,31 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "jsx": "react-jsx", "strict": true, "skipLibCheck": true, "noEmit": true,
-    "types": ["node", "vite/client", "cypress"]
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [
+      "node",
+      "vite/client",
+      "cypress"
+    ],
+    "resolveJsonModule": true
   },
-  "include": ["src", "sunucu", "eval", "cypress", "server.ts", "vite.config.ts", "cypress.config.ts"]
+  "include": [
+    "src",
+    "sunucu",
+    "eval",
+    "cypress",
+    "server.ts",
+    "vite.config.ts",
+    "cypress.config.ts"
+  ]
 }

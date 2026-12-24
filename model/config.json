@@ -1,0 +1,109 @@
+{
+  "title": "SE Primer: riskli karar tahmini",
+  "version": "v2.0",
+  "description": "Oyuncunun önündeki kararda riskli seçeneğe gitme olasılığı",
+  "target": "riskli",
+  "input": {
+    "name": "input",
+    "dtype": "float32",
+    "shape": [
+      null,
+      6
+    ]
+  },
+  "output": {
+    "name": "probabilities",
+    "dtype": "float32",
+    "shape": [
+      null,
+      2
+    ]
+  },
+  "features": [
+    {
+      "name": "seviye",
+      "label": "Seviye (0 yeni, 1 birkaç kez, 2 deneyimli)",
+      "min": 0,
+      "max": 2,
+      "example": 1
+    },
+    {
+      "name": "karar_no",
+      "label": "Kaçıncı karar (2 ya da 3)",
+      "min": 2,
+      "max": 3,
+      "example": 2
+    },
+    {
+      "name": "onceki_karar_sn",
+      "label": "Önceki kararı kaç saniyede verdi",
+      "min": 0,
+      "max": 120,
+      "example": 8
+    },
+    {
+      "name": "onceki_okuma_sn",
+      "label": "Önceki açıklamada kaç saniye kaldı",
+      "min": 0,
+      "max": 120,
+      "example": 10
+    },
+    {
+      "name": "onceki_yardim",
+      "label": "Önceki kararda kaç kez yardım aldı",
+      "min": 0,
+      "max": 5,
+      "example": 0
+    },
+    {
+      "name": "onceki_riskli",
+      "label": "Şimdiye kadar kaç riskli seçim yaptı",
+      "min": 0,
+      "max": 2,
+      "example": 1
+    }
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "class_labels": {
+    "0": "güvenli",
+    "1": "riskli"
+  },
+  "threshold": 0.5,
+  "acceptance": {
+    "metric": "roc_auc",
+    "min": 0.7
+  },
+  "metrics": {
+    "test": {
+      "auc": 0.7572,
+      "dogruluk": 0.7167,
+      "duyarlilik": 0.6192,
+      "kesinlik": 0.694,
+      "taban_dogruluk": 0.5667,
+      "satir": 600
+    },
+    "test_gercek": {
+      "satir": 0
+    }
+  },
+  "sessions": {
+    "gercek": 0,
+    "sentetik": 1200
+  },
+  "coefficients_standardized": {
+    "seviye": 0.0946,
+    "karar_no": -0.2883,
+    "onceki_karar_sn": -0.4748,
+    "onceki_okuma_sn": -0.5575,
+    "onceki_yardim": -0.1034,
+    "onceki_riskli": 0.4003
+  },
+  "seed": 42,
+  "sklearn_version": "1.9.1",
+  "python_version": "3.13",
+  "data_sha256": "69c9c1bdc4a132a0239515e3f5a755a24a2446adb2a7c85093b1d081b8739da0",
+  "model_sha256": "c5c09d1b1cbd120120e81f8a0f51efb4c6350a8c7ab54c1485ebcfd0038cddcd"
+}

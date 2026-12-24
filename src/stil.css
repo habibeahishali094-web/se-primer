@@ -94,6 +94,17 @@ h1:focus { outline: none; }
 .tutor form button { font: 650 1rem var(--arayuz); background: var(--gece); color: var(--kagit); border: 0; border-radius: 12px; padding: 0 1.125rem; }
 .tutor form button:disabled { opacity: .55; cursor: default; }
 
+/* v2: kitabın araya girmesi, veri modu, model masası */
+.mudahale { border: 2px solid var(--fener-koyu); border-radius: 12px; padding: .875rem 1rem; background: #fffaf0; display: flex; flex-direction: column; gap: .25rem; }
+.mudahale strong { font: 650 1rem/1.4 var(--arayuz); color: var(--fener-koyu); }
+.mudahale-not { font: 400 .9375rem/1.4 var(--arayuz); color: var(--murekkep-2); }
+.panel { font: 600 .9375rem/1.4 var(--arayuz); color: var(--fener); font-variant-numeric: tabular-nums; margin-top: .25rem; }
+.veri { display: flex; flex-direction: column; gap: .625rem; border-top: 1px solid var(--cizgi); padding-top: .875rem; }
+.veri textarea { font: 400 .875rem/1.4 ui-monospace, monospace; width: 100%; border: 1.5px solid var(--cizgi); border-radius: 12px; padding: .75rem; background: #fffaf0; color: inherit; }
+.olasilik { font: 600 2.5rem/1 var(--kitap); font-variant-numeric: tabular-nums lining-nums; }
+.alan { font: 600 .9375rem/1.4 var(--arayuz); display: flex; flex-direction: column; gap: .25rem; }
+.alan input { min-height: 3rem; font: 400 1rem var(--arayuz); background: #fffaf0; border: 1.5px solid var(--cizgi); border-radius: 12px; padding: 0 .875rem; }
+
 /* Kapak */
 .kapak { justify-content: flex-end; padding: 1.5rem 1.25rem max(2.5rem, env(safe-area-inset-bottom)); gap: .75rem; }
 .kapak-cizim { width: 100%; flex: 1; min-height: 0; max-height: 27rem; margin: auto 0; }

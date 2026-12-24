@@ -9,18 +9,21 @@
     "start": "cross-env NODE_ENV=production node dist/server.js",
     "tip": "tsc --noEmit",
     "sunucu:test": "cross-env TUTOR_CEVRIMDISI=1 tsx server.ts",
-    "test:e2e": "start-server-and-test sunucu:test http://localhost:3000 \"cypress run --spec cypress/e2e/yollar.cy.ts\"",
+    "test:e2e": "start-server-and-test sunucu:test http://localhost:3000 \"cypress run --spec cypress/e2e/yollar.cy.ts,cypress/e2e/model.cy.ts\"",
     "demo": "start-server-and-test sunucu:test http://localhost:3000 \"cypress run --spec cypress/e2e/demo.cy.ts\"",
     "eval": "tsx eval/kos.ts",
     "eval:yedek": "tsx eval/kos.ts --yedek",
     "etiketle": "tsx eval/etiketle.ts",
-    "rapor": "tsx eval/rapor.ts"
+    "rapor": "tsx eval/rapor.ts",
+    "build:pages": "cross-env VITE_SUNUCUSUZ=1 vite build --outDir dist-pages",
+    "demo:v2": "start-server-and-test sunucu:test http://localhost:3000 \"cypress run --spec cypress/e2e/demo-v2.cy.ts\""
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/literata": "^5.3.1",
     "@google/genai": "^3.12.0",
     "express": "^5.3.0",
+    "onnxruntime-web": "^1.31.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

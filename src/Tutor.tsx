@@ -1,9 +1,24 @@
 import { useEffect, useRef, useState } from "react";
+import { cevrimdisiTutor } from "./hazir-sorular";
 import type { KararId, Profil } from "./senaryo";
+
+// GitHub Pages yayınında sunucu yoktur, tutor hazır sorularla çalışır.
+const SUNUCUSUZ = import.meta.env.VITE_SUNUCUSUZ === "1";
+
+async function sor(istek: { karar: KararId; mesaj: string; profil: Partial<Profil>; sira: number }): Promise<string> {
+  if (SUNUCUSUZ) return cevrimdisiTutor(istek);
+  const r = await fetch("/api/tutor", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(istek),
+  });
+  if (!r.ok) throw new Error(String(r.status));
+  return (await r.json()).cevap;
+}
 
 type Mesaj = { kim: "sen" | "kitap"; metin: string };
 
-export function Tutor({ karar, profil }: { karar: KararId; profil: Partial<Profil> }) {
+export function Tutor({ karar, profil, soruldu }: { karar: KararId; profil: Partial<Profil>; soruldu: () => void }) {
   const [acik, setAcik] = useState(false);
   const [mesajlar, setMesajlar] = useState<Mesaj[]>([]);
   const [yazi, setYazi] = useState("");
@@ -22,13 +37,8 @@ export function Tutor({ karar, profil }: { karar: KararId; profil: Partial<Profi
     setBekliyor(true);
     setHata(false);
     try {
-      const r = await fetch("/api/tutor", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ karar, mesaj: metin, profil, sira: mesajlar.length / 2 }),
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      const { cevap } = await r.json();
+      const cevap = await sor({ karar, mesaj: metin, profil, sira: mesajlar.length / 2 });
+      soruldu();
       setMesajlar((m) => [...m, { kim: "sen", metin }, { kim: "kitap", metin: cevap }]);
       setYazi("");
     } catch {
@@ -56,7 +66,7 @@ export function Tutor({ karar, profil }: { karar: KararId; profil: Partial<Profi
           onChange={(e) => setYazi(e.target.value)} placeholder="Geri dönsem ne olur?" autoComplete="off" />
         <button data-cy="tutor-gonder" disabled={bekliyor || !yazi.trim()}>Sor</button>
       </form>
-      <p className="tutor-not">Gerçek kişi bilgisi yazma. Mesajın yapay zekâ servisine gidebilir.</p>
+      <p className="tutor-not">Gerçek kişi bilgisi yazma.{!SUNUCUSUZ && " Mesajın yapay zekâ servisine gidebilir."}</p>
     </section>
   );
 }

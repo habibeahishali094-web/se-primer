@@ -4,3 +4,7 @@ dist
 cypress/screenshots
 cypress/downloads
 cypress/videos/yollar.cy.ts.mp4
+dist-pages
+.venv
+__pycache__
+cypress/videos/model.cy.ts.mp4

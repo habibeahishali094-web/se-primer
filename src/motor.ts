@@ -14,6 +14,10 @@ export type Durum = {
   gecenDk: number;
   /** Bu kararda süre doldu mu? Ceza karar başına bir kez yazılır. */
   sureDoldu: boolean;
+  /** v2: modelin bu karar için verdiği riskli seçim olasılığı. Model çalışmadıysa null. */
+  p: number | null;
+  /** v2: kitap bu kararda araya girdi mi? */
+  mudahale: boolean;
 };
 
 export type Olay =
@@ -21,12 +25,12 @@ export type Olay =
   | { tur: "CEVAPLA"; deger: string }
   | { tur: "SEC"; secenek: SecenekId }
   | { tur: "SURE_DOLDU" }
-  | { tur: "DEVAM" }
+  | { tur: "DEVAM"; tahmin?: { p: number; esik: number } | null }
   | { tur: "BASKA_YOL" }
   | { tur: "BASTAN" };
 
 export const ILK: Durum = {
-  ekran: "kapak", soruNo: 0, kararNo: 0, profil: {}, secimler: {}, gecenDk: 0, sureDoldu: false,
+  ekran: "kapak", soruNo: 0, kararNo: 0, profil: {}, secimler: {}, gecenDk: 0, sureDoldu: false, p: null, mudahale: false,
 };
 
 export function gecis(d: Durum, o: Olay): Durum {
@@ -57,7 +61,7 @@ export function gecis(d: Durum, o: Olay): Durum {
     case "DEVAM":
       if (d.ekran !== "sonuc") return d;
       return d.kararNo < KARARLAR.length - 1
-        ? { ...d, ekran: "karar", kararNo: d.kararNo + 1, sureDoldu: false }
+        ? { ...d, ekran: "karar", kararNo: d.kararNo + 1, sureDoldu: false, p: o.tahmin?.p ?? null, mudahale: !!o.tahmin && o.tahmin.p >= o.tahmin.esik }
         : { ...d, ekran: "son" };
     case "BASKA_YOL":
       return d.ekran === "son" ? { ...ILK, ekran: "karar", profil: d.profil } : d;

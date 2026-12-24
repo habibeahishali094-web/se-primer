@@ -2,12 +2,19 @@
 
 Yazılım mühendisliği üzerine oynanan bir kitap. Saat 08:00, hastanenin randevu sistemi çöktü ve nöbetçi sensin. Üç karar verirsin, kitap her birinin teknik sonucunu gösterir.
 
-YZM301, 6. hafta ödevi, 1. aşama.
+**v2:** Kitap artık oyuncunun ne dediğine değil, ne yaptığına bakıyor. Küçük bir model, bir önceki sahnedeki davranıştan riskli seçime gitme olasılığını tahmin eder. Olasılık yüksekse kitap araya girer ve süre baskısını kaldırır.
+
+YZM301, 6. hafta ödevi.
 
 | | |
 |---|---|
-| Uygulama (AI Studio) | [SE Primer](https://ai.studio/apps/4141f261-0bf9-4949-bc2a-5366b92145de) (Google hesabıyla açılır) |
-| Demo videosu | [demo.cy.ts.mp4](cypress/videos/demo.cy.ts.mp4) (62 sn, Cypress koşusundan) |
+| **Canlı uygulama (v2, girişsiz)** | https://habibeahishali094-web.github.io/se-primer/ |
+| Hugging Face modeli | _yayınlanınca eklenecek_ |
+| v2 demo videosu | _eklenecek_ |
+| Sürüm ve dağıtım kararı | [RELEASE.md](RELEASE.md) |
+| Model kartı | [model/README.md](model/README.md) |
+| Uygulama v1 (AI Studio) | [SE Primer](https://ai.studio/apps/4141f261-0bf9-4949-bc2a-5366b92145de) (Google hesabıyla açılır) |
+| v1 demo videosu | [demo.cy.ts.mp4](cypress/videos/demo.cy.ts.mp4) (62 sn, Cypress koşusundan) |
 | Spec | [spec.md](spec.md) |
 | Tasarım | [DESIGN.md](DESIGN.md), [Stitch ekranları](tasarim/stitch) |
 | Tutor eval | 20 cevapta 11 hatalı (%55), [eval/sonuc.md](eval/sonuc.md) |
@@ -23,6 +30,14 @@ npm run dev
 
 Adres: http://localhost:3000. Tutor'ın Gemini kullanması için `.env.example` dosyasını `.env` adıyla kopyala ve anahtarını yaz. Anahtar yoksa tutor hazır sorularla çalışır.
 
+Modeli yeniden eğitmek için (Python 3.12 ya da üstü):
+
+```
+pip install -r requirements.txt
+python veri.py
+python train.py
+```
+
 ## Nasıl çalışıyor?
 
 - `src/senaryo.ts`: oyunun bütün metni
@@ -32,11 +47,31 @@ Adres: http://localhost:3000. Tutor'ın Gemini kullanması için `.env.example` 
 
 Tutor'ın cevabı ele vermemesi için üç katman var: modele verilen talimat, cevap ekrana gitmeden çalışan sızıntı süzgeci ve süzgeç yakalarsa gösterilen hazır soru.
 
+## Model (v2)
+
+- **Soru:** Bu oyuncu önündeki kararda riskli seçeneğe gidecek mi? Etiketi kimse elle vermez, oyuncunun gerçek seçimi etikettir.
+- **Girdi:** seviye, kaçıncı karar, önceki kararın süresi, önceki açıklamada kalma süresi, alınan yardım, önceki riskli seçim sayısı. Ayrıntı: [data/SOZLUK.md](data/SOZLUK.md)
+- **Kapı:** AUC 0,70 altındaysa `train.py` hata verip durur. Eşik, eğitimden önce ayrı bir commit ile [spec.md](spec.md) dosyasına yazıldı.
+- **Denemek için:** adrese `?masa=1` eklersen modeli elle denersin, `?panel=1` eklersen oyun sırasında olasılığı görürsün.
+
+### Sentetik veri nasıl üretildi?
+
+`veri.py`, tohum 2026, 1200 oturum. Kural: her oyuncunun gizli bir dikkat düzeyi vardır. Dikkatli oyuncu daha uzun düşünür, daha uzun okur, daha çok yardım alır ve riskli seçeneğe daha az gider.
+
+Bu bir varsayımdır. İlk iki denemede model 0,68 ve 0,698 aldı, kapı ikisini de durdurdu. Eşiği ve tohumları değiştirmedim: önce varsayımı güçlendirdim, sonra test kümesini büyüttüm. Bu yüzden sentetik veride eşiği geçmek, modelin gerçek oyuncuda işe yaradığını kanıtlamaz. Model kartı gerçek oturumlardaki sonucu ayrı verir.
+
+### Gerçek oturum toplama
+
+`?veri=1` ile açılan oyun önce neyin kaydedildiğini söyler ve onay alır. Kayıt cihazda kalır, oyuncu isterse kendisi gönderir. Bu modda model kapalıdır, çünkü kitap araya girseydi ölçülen davranış değişirdi. Gelen kayıtlar `data/gercek/` içine konur, `python veri.py` hepsini denetleyip birleştirir.
+
 ## Test
 
 ```
-npm run test:e2e    15 test: 8 yolun hepsi, kişiselleştirme, süre, tutor
-npm run demo        yavaş oynanış, video: cypress/videos/demo.cy.ts.mp4
+npm run test:e2e         25 test: geçen haftanın 15 regresyon testi + 10 model testi
+python tests/parite.py   Python kahini: 5 referans girdi
+python tests/kapi.py     eval kapısı ve tekrarlanabilirlik
+npm run demo:v2          v2 demo videosu
+npm run demo             yavaş oynanış, video: cypress/videos/demo.cy.ts.mp4
 ```
 
 Testler hazır sorularla koşar, çünkü model her seferinde farklı cevap verir. Modelin kendisini eval ölçer.

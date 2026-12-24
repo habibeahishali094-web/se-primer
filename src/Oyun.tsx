@@ -1,11 +1,22 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { bekleyen, gecis, GECIKME_DK, hangiSon, ILK, saat, SURE_SN } from "./motor";
-import { GIRIS, KARARLAR, SORULAR, sonucBul, type Profil } from "./senaryo";
+import { GIRIS, KARARLAR, SORULAR, sonucBul, type Profil, type SecenekId } from "./senaryo";
+import { Olcum, ozellikCikar, oyunuKaydet, veriModu, type Satir } from "./oturum";
+import { modeliHazirla, OZELLIKLER } from "./tahmin";
 import { Tutor } from "./Tutor";
+import { Aydinlatma, Gonder } from "./VeriModu";
 import { Yol } from "./Yol";
+
+const VERI = veriModu();
+const PANEL = new URLSearchParams(location.search).get("panel") === "1";
 
 export function Oyun() {
   const [d, olay] = useReducer(gecis, ILK);
+  const [onayli, setOnayli] = useState(!VERI);
+  const olcum = useRef(new Olcum());
+  const satirlar = useRef<Satir[]>([]);
+  const mesgul = useRef(false);
+  const [modelHazir, setModelHazir] = useState<boolean | null>(null);
   const baslik = useRef<HTMLHeadingElement>(null);
   const anahtar = `${d.ekran}-${d.soruNo}-${d.kararNo}`;
 
@@ -15,6 +26,56 @@ export function Oyun() {
     window.scrollTo(0, 0);
     baslik.current?.focus({ preventScroll: true });
   }, [anahtar, d.ekran]);
+
+  // Veri toplarken model kapalıdır: kitap araya girerse ölçtüğümüz davranış değişirdi.
+  useEffect(() => {
+    if (!VERI) modeliHazirla().then((m) => setModelHazir(!!m));
+  }, []);
+
+  useEffect(() => {
+    if (d.ekran !== "karar") return;
+    if (d.kararNo === 0) { olcum.current = new Olcum(); satirlar.current = []; }
+    olcum.current.kararAcildi();
+  }, [d.ekran, d.kararNo]);
+
+  function sec(secenek: SecenekId) {
+    const riskli = Number(secenek === "b");
+    const ozellikler = ozellikCikar(profil.seviye, d.kararNo + 1, olcum.current.onceki);
+    satirlar.current.push({ ...ozellikler, karar_sn: olcum.current.secildi(), riskli });
+    olay({ tur: "SEC", secenek });
+  }
+
+  async function devam() {
+    if (mesgul.current) return;
+    olcum.current.okundu(d.secimler[karar.id] === "b");
+    if (d.kararNo === KARARLAR.length - 1) {
+      if (VERI) oyunuKaydet(satirlar.current);
+      return olay({ tur: "DEVAM" });
+    }
+    // Model hazır değilse beklenmez: soru, oyuncu tam basacakken sonradan belirmesin.
+    if (!modelHazir) return olay({ tur: "DEVAM" });
+    mesgul.current = true;
+    try {
+      const m = (await modeliHazirla())!;
+      const x = ozellikCikar(profil.seviye, d.kararNo + 2, olcum.current.onceki);
+      olay({ tur: "DEVAM", tahmin: { p: await m.tahmin(OZELLIKLER.map((k) => x[k])), esik: m.sozlesme.threshold } });
+    } catch {
+      olay({ tur: "DEVAM" });
+    } finally {
+      mesgul.current = false;
+    }
+  }
+
+  const profil = d.profil as Profil;
+  const karar = KARARLAR[d.kararNo];
+
+  if (!onayli)
+    return (
+      <main className="gece">
+        <header className="ust ust-soru"><p>SE Primer</p></header>
+        <Aydinlatma onay={() => setOnayli(true)} />
+      </main>
+    );
 
   if (d.ekran === "kapak")
     return (
@@ -45,8 +106,6 @@ export function Oyun() {
     );
   }
 
-  const profil = d.profil as Profil;
-  const karar = KARARLAR[d.kararNo];
   const son = d.ekran === "son" ? hangiSon(d.secimler) : undefined;
 
   return (
@@ -56,12 +115,17 @@ export function Oyun() {
           <p className="saat" data-cy="saat">{saat(d.gecenDk)}</p>
           <p className="salon"><strong>{bekleyen(d.gecenDk)}</strong> hasta bekliyor</p>
         </div>
+        {PANEL && (
+          <p className="panel" data-cy="panel">
+            {modelHazir === null ? "Model indiriliyor" : !modelHazir ? "Model yok" : d.p === null ? "Model hazır" : <>Riskli seçim olasılığı <span data-cy="p">{d.p.toFixed(4)}</span></>}
+          </p>
+        )}
         <Yol secimler={d.secimler} aktif={d.ekran === "karar" ? d.kararNo : -1} son={son} />
       </header>
 
       {d.ekran === "karar" && (
         <article className="sayfa" key={anahtar}>
-          {profil.seviye === "deneyimli" && <Sure key={karar.id} doldu={d.sureDoldu} bitti={() => olay({ tur: "SURE_DOLDU" })} />}
+          {profil.seviye === "deneyimli" && !d.mudahale && <Sure key={`sure-${karar.id}`} doldu={d.sureDoldu} bitti={() => olay({ tur: "SURE_DOLDU" })} />}
           <p className="konu" data-cy="konu">{karar.konu}</p>
           <h1 ref={baslik} tabIndex={-1}>{karar.baslik}</h1>
           {d.kararNo === 0 && <p>{GIRIS}</p>}
@@ -69,16 +133,23 @@ export function Oyun() {
           <p className="rol" data-cy="rol">{karar.rol[profil.rol]}</p>
           {profil.seviye === "yeni" && <p className="ipucu" data-cy="ipucu">{karar.ipucu}</p>}
           {profil.seviye === "orta" && (
-            <details className="ipucu-ac"><summary data-cy="ipucu-ac">İpucu göster</summary><p className="ipucu" data-cy="ipucu">{karar.ipucu}</p></details>
+            <details className="ipucu-ac" onToggle={(e) => e.currentTarget.open && olcum.current.yardimAlindi()}><summary data-cy="ipucu-ac">İpucu göster</summary><p className="ipucu" data-cy="ipucu">{karar.ipucu}</p></details>
+          )}
+          {d.mudahale && (
+            <aside className="mudahale" data-cy="mudahale">
+              <strong>Kitap bir dakika istiyor</strong>
+              <p>{karar.mudahale}</p>
+              {profil.seviye === "deneyimli" && <p className="mudahale-not">Bu kararda süre yok.</p>}
+            </aside>
           )}
           <div className="secenekler">
             {karar.sira.map((id) => (
-              <button key={id} className="secenek" data-cy={`secenek-${id}`} onClick={() => olay({ tur: "SEC", secenek: id })}>
+              <button key={id} className="secenek" data-cy={`secenek-${id}`} onClick={() => sec(id)}>
                 <strong>{karar.secenekler[id].metin}</strong><span>{karar.secenekler[id].not}</span>
               </button>
             ))}
           </div>
-          <Tutor key={karar.id} karar={karar.id} profil={profil} />
+          <Tutor key={`tutor-${karar.id}`} karar={karar.id} profil={profil} soruldu={() => olcum.current.yardimAlindi()} />
         </article>
       )}
 
@@ -93,7 +164,7 @@ export function Oyun() {
             <h2>Neden oldu?</h2>
             <p data-cy="neden-oldu">{r.nedenOldu}</p>
             <p className="bakis" data-cy="bakis">{r.bakis[profil.hedef]}</p>
-            <button className="ana-dugme" data-cy="devam" onClick={() => olay({ tur: "DEVAM" })}>
+            <button className="ana-dugme" data-cy="devam" onClick={devam}>
               {d.kararNo < KARARLAR.length - 1 ? "Sayfayı çevir" : "Sonu gör"}
             </button>
           </article>
@@ -120,6 +191,7 @@ export function Oyun() {
             })}
           </ul>
           <p className="bakis">Sonu KVKK kararı belirledi: gecikme telafi edilir, görülen bir hasta kaydı geri alınamaz. İlk iki karar saati belirledi.</p>
+          {VERI && <Gonder />}
           <button className="ana-dugme" data-cy="baska-yol" onClick={() => olay({ tur: "BASKA_YOL" })}>Başka bir yol dene</button>
           <button className="metin-dugme" data-cy="bastan" onClick={() => olay({ tur: "BASTAN" })}>Kitabı baştan aç</button>
         </article>
