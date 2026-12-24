@@ -1,0 +1,16 @@
+oturum,kaynak,oyun_no,karar_no,seviye,onceki_karar_sn,onceki_okuma_sn,onceki_yardim,onceki_riskli,karar_sn,riskli
+7e4ea199,gercek,1,1,1,0,0,0,0,2.5,1
+7e4ea199,gercek,1,2,1,2.5,1.1,0,1,2.3,0
+7e4ea199,gercek,1,3,1,2.3,1,0,1,2.5,0
+d8599f7f,gercek,2,1,1,0,0,0,0,1.2,1
+d8599f7f,gercek,2,2,1,1.2,1,0,1,1.1,0
+d8599f7f,gercek,2,3,1,1.1,0.9,0,1,1.1,1
+de232b29,gercek,3,1,1,0,0,0,0,1.1,1
+de232b29,gercek,3,2,1,1.1,1.3,0,1,1.6,1
+de232b29,gercek,3,3,1,1.6,0.8,0,2,0.9,1
+35f15df6,gercek,4,1,1,0,0,0,0,1,0
+35f15df6,gercek,4,2,1,1,1,0,0,2.5,1
+35f15df6,gercek,4,3,1,2.5,0.9,0,1,1.4,0
+ff3ef634,gercek,5,1,1,0,0,0,0,1.9,0
+ff3ef634,gercek,5,2,1,1.9,1,0,0,1.2,0
+ff3ef634,gercek,5,3,1,1.2,0.9,0,0,3.3,1

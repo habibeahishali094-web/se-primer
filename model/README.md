@@ -20,35 +20,36 @@ Girdi `input`: float32 `[n, 6]`, sıra aşağıdaki gibi. Çıktı `probabilitie
 
 | Özellik | Anlamı | Aralık | Katsayı (standart) |
 |---|---|---|---|
-| `seviye` | Seviye (0 yeni, 1 birkaç kez, 2 deneyimli) | 0-2 | 0,09 |
-| `karar_no` | Kaçıncı karar (2 ya da 3) | 2-3 | -0,29 |
-| `onceki_karar_sn` | Önceki kararı kaç saniyede verdi | 0-120 | -0,47 |
-| `onceki_okuma_sn` | Önceki açıklamada kaç saniye kaldı | 0-120 | -0,56 |
-| `onceki_yardim` | Önceki kararda kaç kez yardım aldı | 0-5 | -0,10 |
-| `onceki_riskli` | Şimdiye kadar kaç riskli seçim yaptı | 0-2 | 0,40 |
+| `seviye` | Seviye (0 yeni, 1 birkaç kez, 2 deneyimli) | 0-2 | 0,15 |
+| `karar_no` | Kaçıncı karar (2 ya da 3) | 2-3 | -0,28 |
+| `onceki_karar_sn` | Önceki kararı kaç saniyede verdi | 0-120 | -0,43 |
+| `onceki_okuma_sn` | Önceki açıklamada kaç saniye kaldı | 0-120 | -0,52 |
+| `onceki_yardim` | Önceki kararda kaç kez yardım aldı | 0-5 | -0,07 |
+| `onceki_riskli` | Şimdiye kadar kaç riskli seçim yaptı | 0-2 | 0,45 |
 
 ## Veri
 
-0 gerçek ve 1200 sentetik oturum. Her oturumda 3 karar var, model 2. ve 3. kararı kullanır. Sentetik üretici ve tohumu: repodaki `veri.py`. Kişi bilgisi toplanmadı.
+15 gerçek ve 1200 sentetik oturum. Her oturumda 3 karar var, model 2. ve 3. kararı kullanır. Sentetik üretici ve tohumu: repodaki `veri.py`. Kişi bilgisi toplanmadı.
 
 ## Metrikler
 
-Ayrılmış test kümesi, oturuma göre bölündü, n = 600 karar.
+Ayrılmış test kümesi, oturuma göre bölündü, n = 608 karar.
 
 | Metrik | Değer |
 |---|---|
 | ROC AUC (kabul eşiği 0,70) | 0,76 |
-| Doğruluk | 0,72 |
-| Hep çoğunluğu söyleyen taban | 0,57 |
-| Duyarlılık | 0,62 |
-| Kesinlik | 0,69 |
+| Doğruluk | 0,71 |
+| Hep çoğunluğu söyleyen taban | 0,56 |
+| Duyarlılık | 0,65 |
+| Kesinlik | 0,67 |
 
-Eğitimde **hiç gerçek oturum yok**. Yukarıdaki sayılar yalnızca sentetik üreticinin varsayımını ne kadar öğrendiğini gösterir.
+**Gerçek oyuncu sınavı:** yalnız sentetikle eğitilen model, hiç görmediği gerçek kararlarda (n = 30) AUC 0,52, doğruluk 0,50, hep çoğunluğu söyleyen taban 0,57. Örnek çok az, bu sayılardan genelleme yapılamaz.
 
 ## Sınırlar
 
 - Veri tek senaryodan geliyor. Başka bir hikâyede geçerli olduğu gösterilmedi.
 - Aynı kişi oyunu birkaç kez oynadıysa sonraki oyunlarda sonucu bilerek seçmiş olabilir. `oyun_no` bunun için kayıtlı, model onu kullanmaz.
+- 15 gerçek oturumun 5'i oyunun geliştiricisine ait. O kişi sonuçları önceden biliyordu.
 - Bölme oturuma göredir, kişiye göre değil. Aynı kişinin farklı oyunları iki kümeye düşebilir.
 - Hızlı okuyan ya da ekrandan uzaklaşan oyuncuyu yanlış yorumlayabilir.
 

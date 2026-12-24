@@ -13,7 +13,7 @@ export function Aydinlatma({ onay }: { onay: () => void }) {
       <p>Kaç saniyede karar verdiğin, açıklamada kaç saniye kaldığın, yardım alıp almadığın ve ne seçtiğin.</p>
       <h2>Kaydedilmeyen</h2>
       <p>Adın, e-postan, konumun, cihazın ve kitaba yazdıkların.</p>
-      <p className="bakis">Kayıt bu telefonda kalır. Sonunda istersen kendin gönderirsin, istemezsen silersin.</p>
+      <p className="bakis">Kayıt bu cihazda kalır. İstersen sonunda kendin gönderirsin. Gönderirsen, adsız hali herkese açık ödev reposunda yer alır.</p>
       <button className="ana-dugme" data-cy="veri-onay" onClick={onay}>Kabul ediyorum, başla</button>
       {oyunlar().length > 0 && <Gonder />}
     </article>

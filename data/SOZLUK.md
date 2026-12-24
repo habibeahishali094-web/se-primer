@@ -16,6 +16,7 @@ Her satır bir karardır. Bir oturum (baştan sona bir oyun) 3 satırdır.
 | `karar_sn` | Bu kararın süresi. **Model kullanmaz**, çünkü tahmin anında henüz bilinmez. | Saniye, 0-120 |
 | `riskli` | **Etiket.** Oyuncu riskli seçeneği mi seçti? Yama, testsiz yayın ya da maskesiz log. | 0 hayır, 1 evet |
 
+- Gerçek kayıtlar `data/gercek/` içinde kişi başına bir dosyadır. Dosya adları yalnızca sıra numarasıdır. `kisi-1` oyunun geliştiricisidir, sonuçları önceden biliyordu.
 - Birinci kararda `onceki_*` sütunları 0'dır. Model bu satırlarda eğitilmez ve çalışmaz.
 - 120 saniyeyi aşan süreler 120 yazılır. Oyuncu büyük ihtimalle ekrandan uzaklaşmıştır.
 - Ad, e-posta, konum, cihaz bilgisi, tarih, saat ve kitaba yazılan mesajlar kaydedilmez.

@@ -64,6 +64,15 @@ Bu bir varsayımdır. İlk iki denemede model 0,68 ve 0,698 aldı, kapı ikisini
 
 `?veri=1` ile açılan oyun önce neyin kaydedildiğini söyler ve onay alır. Kayıt cihazda kalır, oyuncu isterse kendisi gönderir. Bu modda model kapalıdır, çünkü kitap araya girseydi ölçülen davranış değişirdi. Gelen kayıtlar `data/gercek/` içine konur, `python veri.py` hepsini denetleyip birleştirir.
 
+### Gerçek oyuncularda ne oldu?
+
+15 gerçek oturum, 3 kişi, kişi başı 5 oyun, modele giren 30 karar. **1. kişi oyunun geliştiricisi**, sonuçları önceden biliyordu. Öteki ikisi oyunu geliştirmedi. Yalnızca sentetikle eğitilen model bu kararlarda **AUC 0,52** aldı, yani yazı turadan iyi değil. Sentetik ağırlıklı test kümesindeki 0,76 gerçek oyuncuya taşınmadı.
+
+- 30 kararın 21'inden önce açıklama sayfası 2 saniyeden kısa sürede geçilmiş. Üretici böyle bir oyuncu kalabalığı öngörmemişti.
+- Hızlı geçenlerde riskli seçim oranı %43, okuyanlarda %44. "Okumayan riskliye gider" varsayımı bu veride görünmüyor. Ama okuyan kararlar yalnızca 9 tane, üstelik hepsi aynı kayıttan.
+- Modeli kapatmadım, çünkü yanlış tahminin bedeli küçük: kitap fazladan bir soru soruyor, hiçbir seçeneği engellemiyor.
+- Sıradaki adım: sentetik üreticiyi gerçek sürelere göre yeniden kurmak ve oyunu ilk kez oynayan daha çok kişiden veri almak.
+
 ## Test
 
 ```

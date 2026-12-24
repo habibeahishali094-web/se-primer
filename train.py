@@ -200,6 +200,7 @@ Ayrılmış test kümesi, oturuma göre bölündü, n = {m['satir']} karar.
 
 - Veri tek senaryodan geliyor. Başka bir hikâyede geçerli olduğu gösterilmedi.
 - Aynı kişi oyunu birkaç kez oynadıysa sonraki oyunlarda sonucu bilerek seçmiş olabilir. `oyun_no` bunun için kayıtlı, model onu kullanmaz.
+- 15 gerçek oturumun 5'i oyunun geliştiricisine ait. O kişi sonuçları önceden biliyordu.
 - Bölme oturuma göredir, kişiye göre değil. Aynı kişinin farklı oyunları iki kümeye düşebilir.
 - Hızlı okuyan ya da ekrandan uzaklaşan oyuncuyu yanlış yorumlayabilir.
 

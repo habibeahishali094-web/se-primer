@@ -78,32 +78,37 @@
   },
   "metrics": {
     "test": {
-      "auc": 0.7572,
-      "dogruluk": 0.7167,
-      "duyarlilik": 0.6192,
-      "kesinlik": 0.694,
-      "taban_dogruluk": 0.5667,
-      "satir": 600
+      "auc": 0.7575,
+      "dogruluk": 0.7056,
+      "duyarlilik": 0.6528,
+      "kesinlik": 0.6654,
+      "taban_dogruluk": 0.5641,
+      "satir": 608
     },
     "test_gercek": {
-      "satir": 0
+      "auc": 0.5249,
+      "dogruluk": 0.5,
+      "duyarlilik": 0.8462,
+      "kesinlik": 0.4583,
+      "taban_dogruluk": 0.5667,
+      "satir": 30
     }
   },
   "sessions": {
-    "gercek": 0,
+    "gercek": 15,
     "sentetik": 1200
   },
   "coefficients_standardized": {
-    "seviye": 0.0946,
-    "karar_no": -0.2883,
-    "onceki_karar_sn": -0.4748,
-    "onceki_okuma_sn": -0.5575,
-    "onceki_yardim": -0.1034,
-    "onceki_riskli": 0.4003
+    "seviye": 0.1459,
+    "karar_no": -0.2817,
+    "onceki_karar_sn": -0.4328,
+    "onceki_okuma_sn": -0.5178,
+    "onceki_yardim": -0.0745,
+    "onceki_riskli": 0.449
   },
   "seed": 42,
   "sklearn_version": "1.9.1",
   "python_version": "3.13",
-  "data_sha256": "69c9c1bdc4a132a0239515e3f5a755a24a2446adb2a7c85093b1d081b8739da0",
-  "model_sha256": "c5c09d1b1cbd120120e81f8a0f51efb4c6350a8c7ab54c1485ebcfd0038cddcd"
+  "data_sha256": "f91c41789d91f0929180069c064fa5e03bf5fabf0159ee8d54d8feb159e625d6",
+  "model_sha256": "af8ec1c3a81a9583ac7f9421509ec88bbd159223ec1aa3ae2510b2318202ce81"
 }
