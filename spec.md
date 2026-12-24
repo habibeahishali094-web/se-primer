@@ -91,3 +91,59 @@ Her örneğin testi `cypress/e2e/yollar.cy.ts` içinde aynı numarayla durur.
 
 - Salona dakikada ortalama 6 hasta geldiği ve dakika maliyetleri kurgudur.
 - Destek kanalında yetkisi olmayan kişiler vardır. Bu yüzden maskesiz log bir veri ihlali sayılır.
+
+---
+
+# v2: davranıştan öğrenen kitap
+
+## Problem
+
+v1 oyuncuyu girişteki 3 cevaptan tanıyordu. "Deneyimliyim" diyen ama açıklamaları okumadan geçen biri de, dikkatle okuyan biri de aynı kitabı görüyordu. v2 oyuncunun ne dediğine değil, bir önceki sahnede ne yaptığına bakar.
+
+## Modelin sorusu
+
+> Bu oyuncu, önündeki kararda riskli seçeneğe gidecek mi?
+
+Riskli seçenek: canlıda yama, testsiz yayın, maskesiz log. Etiketi kimse elle vermez, oyuncunun gerçek seçimi etikettir.
+
+| Sıra | Özellik | Anlamı |
+|---|---|---|
+| 1 | `seviye` | 0 yeni, 1 birkaç kez, 2 deneyimli |
+| 2 | `karar_no` | 2 ya da 3 |
+| 3 | `onceki_karar_sn` | Önceki kararı kaç saniyede verdi (0-120) |
+| 4 | `onceki_okuma_sn` | Önceki "Neden oldu?" sayfasında kaç saniye kaldı (0-120) |
+| 5 | `onceki_yardim` | Önceki kararda kendi isteğiyle kaç kez yardım aldı: ipucu açma ve kitaba soru (0-5) |
+| 6 | `onceki_riskli` | Şimdiye kadar kaç riskli seçim yaptı (0-2) |
+
+Birinci kararda model çalışmaz, çünkü henüz gözlenmiş bir davranış yoktur.
+
+## Model neyi değiştirir?
+
+Olasılık **0,50 ya da üstündeyse** kitap araya girer: iki seçeneğe de eşit uzak bir soru sorar ve deneyimli oyuncunun süre baskısını o kararda kaldırır. Altındaysa oyun v1 gibi sürer. Kitap seçeneği engellemez, karar yine oyuncunundur.
+
+## Eval metriği ve kabul eşiği (eğitimden önce yazıldı)
+
+- **Metrik:** Ayrılmış test kümesinde ROC AUC. Veri oturuma göre bölünür (%75 eğitim, %25 test, tohum 42). Bir oturumun satırları iki kümeye birden düşmez.
+- **Kabul eşiği:** AUC en az **0,70**. Altındaysa `train.py` hata koduyla durur ve model dosyalarına dokunmaz.
+- **Neden AUC?** Riskli ve güvenli seçimlerin sayısı eşit değil. Doğruluk oranı, hep çoğunluğu söyleyen bir modeli de iyi gösterir.
+- **Ayrıca raporlanır, kapı değildir:** 0,50 eşiğinde duyarlılık ve kesinlik, hep çoğunluğu söyleyen taban çizgisinin doğruluğu, yalnızca gerçek oturumlardaki AUC ve örnek sayısı. Gerçek örnek az olduğu için tek başına kapı yapılmadı.
+
+## Yeni kabul örnekleri
+
+**K6. Aceleci oyuncu**
+Oyuncu ilk kararda birkaç saniyede "Canlıda yama yap" der ve açıklamayı okumadan geçer.
+Beklenen: İkinci karar açılırken kitap araya girer. Oyuncu deneyimliyse sayaç görünmez.
+
+**K7. Dikkatli oyuncu**
+Oyuncu ilk kararda düşünür, "Eski sürüme geri dön" der ve açıklamayı okur.
+Beklenen: Aynı ikinci kararda kitap araya girmez.
+
+**K8. Model yoksa oyun durmaz**
+Model dosyası indirilemez.
+Beklenen: Oyun v1 gibi baştan sona oynanır, oyuncu hata görmez.
+
+## v2 kapsam dışı
+
+- Oyun sürerken modelin yeniden eğitilmesi
+- Oyuncuyu oturumlar arasında tanımak
+- Oturum verisinin bir sunucuya kendiliğinden gönderilmesi
