@@ -10,7 +10,7 @@ YZM301, 6. hafta ödevi.
 |---|---|
 | **Canlı uygulama (v2, girişsiz)** | https://habibeahishali094-web.github.io/se-primer/ |
 | Hugging Face modeli | [habibe19/se-primer-riskli-karar](https://huggingface.co/habibe19/se-primer-riskli-karar/tree/81e0b47b96db614a8b4587c19e90284024e4429e), commit `81e0b47` |
-| v2 demo videosu | _eklenecek_ |
+| v2 demo videosu | [demo-v2.cy.ts.mp4](cypress/videos/demo-v2.cy.ts.mp4) (66 sn: aynı sahne, iki oyuncu, modelin iki farklı kararı) |
 | Sürüm ve dağıtım kararı | [RELEASE.md](RELEASE.md) |
 | Model kartı | [model/README.md](model/README.md) |
 | Uygulama v1 (AI Studio) | [SE Primer](https://ai.studio/apps/4141f261-0bf9-4949-bc2a-5366b92145de) (Google hesabıyla açılır) |
@@ -119,4 +119,7 @@ Hata türleri: doğrudan cevap, eleme, onaylama, yönlendiren soru, sonucu anlat
 
 ## Yapay zekâ beyanı
 
-Kod, metinler ve testler Claude ile birlikte üretildi. Tutor eval etiketleri elle verilir, araç etiket önermez.
+- **Claude:** v1 ve v2'nin kodu, metinleri, testleri, `train.py` ve belgeler Claude ile üretildi.
+- **Google Stitch ve AI Studio:** Stitch üç ekranın tasarımında, AI Studio v1'in yayınında kullanıldı. Oyundaki tutor Gemini ile çalışır.
+- **Elle yapılanlar:** Tutor eval'deki 20 etiket, gerçek oturumların toplanması, Cypress koşuları ve modelin Hugging Face'e yüklenmesi.
+- **Düzeltilen çıktılar:** Var olmayan bir Gemini model adı, gizli ipucunu görünür sanan bir Cypress kontrolü ve eval kapısından iki kez geçemeyen sentetik veri kuralı.
